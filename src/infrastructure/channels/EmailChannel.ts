@@ -31,6 +31,9 @@ export class EmailChannel implements NotificationChannel {
     }
     // Optional CC: callers pass a comma-separated list via data.__cc (backward-compatible).
     const cc = message.data?.__cc || undefined;
+    // Optional further "To" people, also a comma-separated list, for one mail addressed to several.
+    const first = recipient.name ? `"${recipient.name}" <${recipient.email}>` : recipient.email;
+    const to = message.data?.__to ? `${first}, ${message.data.__to}` : first;
     // Optional attachments: callers pass a JSON array via data.__attachments, e.g.
     // [{ "filename": "E-Invoice.pdf", "path": "https://.../document.pdf" }] — nodemailer
     // fetches the URL/file and attaches it. Backward-compatible (ignored if absent/bad).
@@ -46,7 +49,7 @@ export class EmailChannel implements NotificationChannel {
     }
     const info = await this.transporter.sendMail({
       from: this.env.SMTP_FROM,
-      to: recipient.name ? `"${recipient.name}" <${recipient.email}>` : recipient.email,
+      to,
       cc,
       subject: message.subject,
       html: message.body,
