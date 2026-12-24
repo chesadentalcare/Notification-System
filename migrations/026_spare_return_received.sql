@@ -15,12 +15,12 @@ SELECT 'spare-return-received', 'email',
             <td style="color:#ffffff; font-size:21px; font-weight:700; letter-spacing:0.2px;">Spares Return Received</td>
             <td align="right" style="color:#bcd4ea; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Ashva Health Tech</td>
           </tr></table>
-          <div style="margin-top:6px; color:#cfe0f0; font-size:13px;">Received by {{receivedBy}}, {{location}}</div>
+          <div style="margin-top:6px; color:#cfe0f0; font-size:13px;">Received and confirmed by {{receivedBy}}, {{location}}</div>
         </td></tr>
 
         <!-- Intro -->
         <tr><td style="padding:26px 34px 6px;">
-          <p style="margin:0 0 14px; font-size:15px; color:#4b5563; line-height:1.6;">Hi {{recipient.name}}, this old part has been received and the return is created in SAP. No action is needed.</p>
+          <p style="margin:0 0 14px; font-size:15px; color:#4b5563; line-height:1.6;">Hi {{greeting}}, this old part has been received and confirmed by <strong>{{receivedBy}}</strong> at {{location}}. The return is created in SAP and no action is needed.</p>
         </td></tr>
 
         <!-- Details -->
@@ -68,7 +68,7 @@ SELECT 'spare-return-received-technician', 'email',
             <td style="color:#ffffff; font-size:21px; font-weight:700; letter-spacing:0.2px;">Your Part Is Received</td>
             <td align="right" style="color:#bcd4ea; font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:1px;">Ashva Health Tech</td>
           </tr></table>
-          <div style="margin-top:6px; color:#cfe0f0; font-size:13px;">Received by {{receivedBy}}, {{location}}</div>
+          <div style="margin-top:6px; color:#cfe0f0; font-size:13px;">Received and confirmed by {{receivedBy}}, {{location}}</div>
         </td></tr>
 
         <!-- Intro -->
