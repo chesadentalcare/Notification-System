@@ -11,6 +11,7 @@ import { registerAdminFcmRoutes } from './admin-fcm.js';
 import { registerAdminCustomerRoutes } from './admin-customers.js';
 import { registerAdminCareRoutes } from './admin-care.js';
 import { registerAdminEmployeeRoutes } from './admin-employees.js';
+import { registerAdminHolidayRoutes } from './admin-holidays.js';
 import { registerAdminStaffRoutes } from './admin-staff.js';
 
 const RecipientSchema = z.union([
@@ -230,6 +231,7 @@ export const registerAdminRoutes = (app: FastifyInstance, container: Container):
 
   // ---- Employee base (SAP-synced staff by salary GL code) ----
   registerAdminEmployeeRoutes(app, container, guard);
+  registerAdminHolidayRoutes(app, container, guard);
 
   // ---- Staff campaigns (bulk announcements/alerts to employees) ----
   registerAdminStaffRoutes(app, container, guard);
