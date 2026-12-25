@@ -17,6 +17,7 @@ import { MySqlCustomerRepository } from '../infrastructure/repositories/MySqlCus
 import { MySqlCareRepository } from '../infrastructure/repositories/MySqlCareRepository.js';
 import { CareCampaignService } from '../application/CareCampaignService.js';
 import { MySqlEmployeeRepository } from '../infrastructure/repositories/MySqlEmployeeRepository.js';
+import { MySqlHolidayRepository } from '../infrastructure/repositories/MySqlHolidayRepository.js';
 import { MySqlStaffRepository } from '../infrastructure/repositories/MySqlStaffRepository.js';
 import { StaffCampaignService } from '../application/StaffCampaignService.js';
 import { HandlebarsRenderer } from '../infrastructure/templates/HandlebarsRenderer.js';
@@ -44,6 +45,7 @@ export interface Container {
   care: MySqlCareRepository;
   careService: CareCampaignService;
   employees: MySqlEmployeeRepository;
+  holidays: MySqlHolidayRepository;
   staff: MySqlStaffRepository;
   staffService: StaffCampaignService;
   sendNotification: SendNotificationUseCase;
@@ -79,6 +81,7 @@ export const buildContainer = (): Container => {
   const care = new MySqlCareRepository(pool);
   const careService = new CareCampaignService(customers, care, sendNotification, env);
   const employees = new MySqlEmployeeRepository(pool, env.EMPLOYEES_DB);
+  const holidays = new MySqlHolidayRepository(pool, env.EMPLOYEES_DB);
   const staff = new MySqlStaffRepository(pool);
   const staffService = new StaffCampaignService(employees, staff, sendNotification, env);
 
@@ -96,6 +99,7 @@ export const buildContainer = (): Container => {
     care,
     careService,
     employees,
+    holidays,
     staff,
     staffService,
     sendNotification,
